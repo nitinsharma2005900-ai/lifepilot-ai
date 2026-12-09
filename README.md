@@ -13,10 +13,12 @@ A private, browser-first career and life operating system. Turn strengths into a
 - **Career DNA:** five-dimensional self-reflection, strengths, development areas and four exploratory career recommendations.
 - **Interview Studio:** curated technical questions, timed assessments, explanations, STAR-based writing feedback, optional browser speech recognition and three executable JavaScript challenges.
 - **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, text import and report export.
-- **Daily operating system:** adaptive roadmaps, budget-aware planning, tasks, persistent focus timer, XP, achievements, activity analytics and a contextual rule-based assistant.
+- **Daily operating system:** prerequisite-aware roadmaps, budget-aware planning, editable tasks, deletion recovery, persistent focus timer, XP, achievements, activity analytics and a contextual rule-based assistant.
 - **Portfolio builder:** live preview, project editing and standalone HTML website export.
 
 Dark/light themes, command palette, JSON backup/restore and local reset are included. Sample data is labelled. No login, backend, credentials, paid APIs or runtime packages are required.
+
+Interview sessions, coding drafts and answers for each HR prompt survive reloads. Local changes synchronize between tabs. Chart points support keyboard inspection, and the mobile simulator keeps its estimate visible while inputs change.
 
 ## Run locally
 
@@ -33,6 +35,8 @@ Open `http://127.0.0.1:4173`. `CareerForge.html` and `index.html` are identical 
 `tests/qa.cjs` runs browser integration workflows using Playwright (QA dependency only). Point `PLAYWRIGHT_MODULE` at an installed Playwright package and, if necessary, `CHROME_PATH` at Chrome; then run `node tests/qa.cjs [base-url]`. Reports and screenshots go to ignored `test-results/`.
 
 Checks cover onboarding, simulator arithmetic, prerequisites, task and timer state, interview scoring/expiry, 13 coding cases, error/timeout handling, resume analysis, portfolio exports, import validation, persistence, keyboard interaction and all 12 screens at 320/390/768/1440px.
+
+`node tests/audit.cjs [base-url]` adds malformed-backup, injection, CSV safety, draft recovery, cross-tab, touch, reduced-motion and WCAG A/AA checks. It requires `axe-core` alongside the QA Playwright package. Both packages are used only for testing; neither is shipped with the app. Automated accessibility checks do not replace manual assistive-technology testing.
 
 ## Honest boundaries
 
