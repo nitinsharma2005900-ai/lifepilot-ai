@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lifepilot-ai-studio.embarko.app/sitemap.xml

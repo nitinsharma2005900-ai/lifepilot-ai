@@ -38,11 +38,13 @@ Checks cover onboarding, simulator arithmetic, prerequisites, task and timer sta
 
 `node tests/audit.cjs [base-url]` adds malformed-backup, injection, CSV safety, draft recovery, cross-tab, touch, reduced-motion and WCAG A/AA checks. It requires `axe-core` alongside the QA Playwright package. Both packages are used only for testing; neither is shipped with the app. Automated accessibility checks do not replace manual assistive-technology testing.
 
+`node tests/production.cjs [base-url]` verifies SEO metadata, sharing images, favicons, local fonts, the complete interview question bank and core workflows with outside origins blocked.
+
 ## Honest boundaries
 
 Career recommendations are exploratory self-reflections. Simulations use illustrative, unvalidated learning constants; they do not predict hiring or salary. Resume matching uses a fixed vocabulary, not an ATS integration. Pilot uses explicit rules rather than generative AI.
 
-Personal data stays in localStorage and does not sync between devices. Export backups before clearing browser data. Speech support depends on browser permissions and may use the browser vendor’s external speech service. Typed practice always works. Actual microphone transcription is not covered by automated tests. Resume input supports pasted text and `.txt`, not PDF/Word. Google Fonts are optional; system fonts work offline.
+Personal data stays in localStorage and does not sync between devices. Export backups before clearing browser data. Speech support depends on browser permissions and may use the browser vendor’s external speech service. Typed practice always works. Actual microphone transcription is not covered by automated tests. Resume input supports pasted text and `.txt`, not PDF/Word. Typography is served locally under the bundled SIL Open Font Licenses, with system font fallbacks.
 
 ## Deployment
 
