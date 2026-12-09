@@ -1,0 +1,10 @@
+node_modules/
+.env*
+!.env.example
+.embarko-base
+test-results/
+playwright-report/
+*.tar.gz
+deployment-response.json
+deploy-body.json
+*.log
