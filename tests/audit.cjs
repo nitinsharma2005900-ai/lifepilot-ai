@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const qaDir = path.join(os.tmpdir(), 'lifepilot-qa/node_modules');
+const qaDir = process.env.QA_NODE_MODULES || path.join(os.tmpdir(), 'lifepilot-qa/node_modules');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || path.join(qaDir, 'playwright'));
 const base = process.argv[2] || 'http://127.0.0.1:4173';
 const results = [], errors = [], consoleErrors = [];
@@ -44,7 +44,7 @@ const record = (name, detail) => {results.push({name, detail});console.log('PASS
     await page.fill('#pf-link','javascript:alert(1)');assert.equal(await page.locator('#pf-link').evaluate(e=>e.checkValidity()),false);await page.fill('#pf-link','https://example.com');
     record('Task creation validation, editing, category changes, deletion/Undo, XP stability & project deletion/Undo');
 
-    await go('studio');await click('studio-tab','[data-tab="hr"]');const draft='During this project I was responsible for a clear goal. I built a focused solution and measured the result.';await page.fill('#hr-answer',draft);for(let i=0;i<4;i++)await click('hr-next');assert.equal(await page.locator('#hr-answer').inputValue(),draft);await page.reload();await click('studio-tab','[data-tab="hr"]');assert.equal(await page.locator('#hr-answer').inputValue(),draft);
+    await go('studio');await click('studio-tab','[data-tab="hr"]');const draft='During this project I was responsible for a clear goal. I built a focused solution and measured the result.';await page.fill('#hr-answer',draft);const prompts=new Set();for(let i=0;i<8;i++){prompts.add(await page.locator('.question-title').innerText());if(i)await page.fill('#hr-answer',draft+' Prompt '+i);await click('hr-next');}assert.equal(prompts.size,8);assert.equal(Object.keys((await state()).hrDrafts).length,8);assert.equal(await page.locator('#hr-answer').inputValue(),draft);await page.reload();await click('studio-tab','[data-tab="hr"]');assert.equal(await page.locator('#hr-answer').inputValue(),draft);
     await click('studio-tab','[data-tab="dsa"]');const code='function solve(nums,target) { return [0,1]; }';await page.fill('#code-editor',code);await page.reload();await click('studio-tab','[data-tab="dsa"]');assert.equal(await page.locator('#code-editor').inputValue(),code);
     await page.fill('#code-editor','postMessage({results:[null,null,null,null],passed:4});function solve(){return []}');await click('run-code');await page.locator('#code-results .feedback').waitFor();assert.match(await page.locator('#code-results').innerText(),/Unexpected worker output/);
     for(const unusual of ['function solve(){const a=[];a.push(a);return a;}','function solve(){return 1n;}']){await page.fill('#code-editor',unusual);await click('run-code');await page.locator('#code-results .notice').filter({hasText:'test cases passed'}).waitFor();assert.match(await page.locator('#code-results').innerText(),/0 \/ 4/);}

@@ -91,7 +91,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
 
     await go('resume');await click('resume-sample');await page.locator('#resume-form button[type="submit"]').click();assert.match(await page.locator('#resume-result').innerText(),/typescript/i);assert.match(await page.locator('#resume-result').innerText(),/75%/);
     const rr=await checkDownload('resume-export','resume-report');assert.match(rr,/not an ATS score/);
-    await page.setInputFiles('#resume-file',{name:'resume.txt',mimeType:'text/plain',buffer:Buffer.from('Built Python and SQL data analysis projects with testing.')});assert.match(await page.locator('#resume-text').inputValue(),/Python/);
+    await page.setInputFiles('#resume-file',{name:'resume.txt',mimeType:'text/plain',buffer:Buffer.from('Built Python and SQL data analysis projects with testing.')});await click('resume-import-apply');assert.match(await page.locator('#resume-text').inputValue(),/Python/);
     await page.fill('#resume-jd','An unusual role involving pottery and clay.');await page.locator('#resume-form button[type="submit"]').click();assert.match(await page.locator('#resume-result').innerText(),/N\/A/);
     await page.fill('#resume-text','JavaScript');await page.fill('#resume-jd','JavaScript JavaScript JavaScript SQL');await page.locator('#resume-form button[type="submit"]').click();assert.match(await page.locator('#resume-result .score-ring').innerText(),/50/);
     record('Resume sample, matching, missing keywords, deduplication, unrecognized vocabulary, .txt import & report download');

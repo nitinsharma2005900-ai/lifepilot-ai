@@ -1,4 +1,4 @@
-﻿# LifePilot AI - Design Your Future
+# LifePilot AI - Design Your Future
 
 A browser-first career and life operating system. Connect learning evidence to a Career Twin, compare possible futures and turn the next decision into a sustainable daily plan.
 
@@ -12,8 +12,8 @@ A browser-first career and life operating system. Connect learning evidence to a
 - **Future Simulator:** live 30/90/180/365-day estimates, adjustable study rhythm, four-career comparison, saved scenarios, assumption breakdowns, reports and scenario-to-planner actions.
 - **Skill Universe:** prerequisite constellation, zoom/pan/reset, keyboard navigation, touch scrolling, filtered list view, evidence-informed proficiency and linked practice.
 - **Career DNA:** five-dimensional self-reflection, strengths, development areas and four exploratory recommendations. Reflections also influence learning allocation.
-- **Adaptive Interview Studio:** 16 foundation and 12 advanced questions, evidence-based sequencing, timed assessments, explanations, STAR writing feedback, optional browser speech recognition and three executable JavaScript challenges.
-- **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, text import and downloadable reports.
+- **Adaptive Interview Studio:** 40 technical questions across 10 topics, plus eight HR prompts, evidence-based sequencing, timed assessments, explanations, STAR writing feedback, optional browser speech recognition and three executable JavaScript challenges.
+- **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, local TXT/PDF/DOCX extraction with a review-before-replace preview, and downloadable reports.
 - **Daily operating system:** prerequisite-aware roadmaps, budget-aware planning, editable tasks, deletion recovery, persistent focus timer, XP, achievements, actual activity analytics and a contextual rule-based assistant.
 - **Portfolio builder:** live preview, project editing and standalone HTML website export.
 - **Guided experience:** six connected stops in a clearly labelled synthetic workspace. Exiting restores the user's saved workspace; demo changes never replace it.
@@ -22,7 +22,7 @@ Dark/light themes, command palette, JSON backup/restore and local reset are incl
 
 ## Architecture and privacy
 
-The static frontend uses plain JavaScript, CSS, SVG and a short-lived Web Worker for coding exercises. It requires no runtime packages or external AI calls. Existing version-1 browser data migrates without changing its storage key or losing self-reported skill baselines.
+The static frontend uses plain JavaScript, CSS, SVG and a short-lived Web Worker for coding exercises. It requires no runtime package installation or external AI calls. Existing version-1 browser data migrates without changing its storage key or losing self-reported skill baselines.
 
 Optional manual guest sync uses a separate **[Embarko service](https://lifepilot-ai-sync.embarko.app/api/health)**: Python standard-library HTTP API and SQLite under `DATA_DIR`. Relationships, foreign keys, indexes, transactional revision checks, additive versioned migrations and three recent workspace snapshots are implemented. Later migrations first create a local SQLite backup. No Dockerfile or runtime dependencies are required.
 
@@ -49,10 +49,14 @@ node tests/qa.cjs [base-url]
 node tests/audit.cjs [base-url]
 node tests/production.cjs [base-url]
 node tests/upgrade.cjs [base-url]
+python tests/make_fixtures.py
+node tests/import.cjs [base-url]
 python tests/backend_test.py
 ```
 
-These cover module workflows, independent score calculations, all 28 question answers, 13 coding cases, timers, exports/imports, injection and malformed-data handling, multi-tab persistence, guided-demo isolation, responsive layouts, automated accessibility in both themes, motion preferences and actual browser-to-API sync. Python tests start real HTTP processes and inspect SQLite relationships, isolation, revision conflicts, backups, deletion, redaction and restart persistence. Reports and screenshots are ignored under `test-results/`. Automated accessibility checks do not replace manual assistive-technology testing.
+These cover module workflows, independent score calculations, all 40 question answers, 13 coding cases, timers, exports/imports, injection and malformed-data handling, multi-tab persistence, guided-demo isolation, responsive layouts, automated accessibility in both themes, motion preferences and actual browser-to-API sync. Python tests start real HTTP processes and inspect SQLite relationships, isolation, revision conflicts, backups, deletion, redaction and restart persistence. Reports and screenshots are ignored under `test-results/`. Automated accessibility checks do not replace manual assistive-technology testing.
+
+GitHub Actions runs the regression scripts and backend tests against isolated local services with generated synthetic PDF/DOCX fixtures. QA dependencies are locked under `tests/` (`npm ci` from that directory); no production credentials are used. Actions are pinned to commit hashes with read-only repository permissions.
 
 ## Honest boundaries
 
@@ -60,7 +64,7 @@ Career recommendations and the Twin index are exploratory, unvalidated learning 
 
 Pilot uses explicit rules. Embarko native AI, memory, analytics and public file storage were evaluated; no paid integration, generative provider or third-party tracking has been enabled. Private backups are returned only through authorized API responses, never public storage URLs. No Gemini/Nemotron credentials are configured.
 
-Speech depends on browser permissions and may use the browser vendor's external speech service. Typed practice always works; actual microphone transcription is not covered by automated tests. Resume import supports pasted text and `.txt`, not PDF/Word. Chrome and Edge are tested; Safari and Firefox are not verified.
+Speech depends on browser permissions and may use the browser vendor's external speech service. Typed practice always works; actual microphone transcription is not covered by automated tests. Resume import supports TXT (200 KB), PDF and DOCX (5 MB); PDFs are limited to 50 pages and all imports to 50,000 characters. Scanned PDFs need OCR elsewhere. Password-protected PDFs, macro-enabled Word files, old `.doc` files and unsupported font encodings need a plain-text export. Check extraction order in the preview before applying it. PDF.js 6.5.438 is vendored under Apache-2.0 and loaded only on PDF import; DOCX uses bounded browser-native decompression in a short-lived worker. Files and their text are never uploaded. Chrome and Edge are tested; Safari and Firefox are not verified.
 
 ## Deployment
 
