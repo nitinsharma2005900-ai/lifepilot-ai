@@ -112,7 +112,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
     record('Analytics heatmap, earned achievements, session history, CSV, command keyboard navigation, contextual assistant & theme persistence');
 
     await go('settings');const backup=await checkDownload('backup','backup');const oldState=JSON.parse(backup);assert.equal(oldState.version,1);
-    await page.setInputFiles('#backup-file',{name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});assert.match(await page.locator('#toasts').innerText(),/Could not import/);
+    await page.setInputFiles('#backup-file',{name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{bad')});await page.locator('#toasts').getByText(/Could not import/).waitFor();assert.match(await page.locator('#toasts').innerText(),/Could not import/);
     await page.setInputFiles('#backup-file',{name:'backup.json',mimeType:'application/json',buffer:Buffer.from(backup)});await click('confirm-import');assert.equal((await state()).profile.role,oldState.profile.role);
     await click('clear-resume');await click('confirm-clear-resume');assert.equal((await state()).resume.text,'');
     record('JSON backup export, restore confirmation, invalid import rejection & resume clearing');
