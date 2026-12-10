@@ -1,51 +1,67 @@
-# LifePilot AI — Design Your Future
+﻿# LifePilot AI - Design Your Future
 
-A private, browser-first career and life operating system. Turn strengths into a direction, explore possible futures and build a sustainable daily rhythm.
+A browser-first career and life operating system. Connect learning evidence to a Career Twin, compare possible futures and turn the next decision into a sustainable daily plan.
 
-**[Open LifePilot AI](https://lifepilot-ai-studio.embarko.app)** · Anonymous Embarko deployment; permanence requires claiming the app.
+**[Open LifePilot AI](https://lifepilot-ai-studio.embarko.app)** - Permanently claimed on Embarko. No compulsory login.
 
-![LifePilot AI mission control](assets/preview.png)
+![LifePilot AI Career Twin](assets/preview.png)
 
 ## Explore
 
-- **Future Simulator:** real-time 30/90/180-day estimates, role-weighted skill growth, adjustable consistency, scenario comparison and downloadable reports. Every assumption is visible.
-- **Skill Universe:** animated prerequisite constellation, keyboard navigation, mobile panning, filtered list view, proficiency reflections and linked focus sessions.
-- **Career DNA:** five-dimensional self-reflection, strengths, development areas and four exploratory career recommendations.
-- **Interview Studio:** curated technical questions, timed assessments, explanations, STAR-based writing feedback, optional browser speech recognition and three executable JavaScript challenges.
-- **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, text import and report export.
-- **Daily operating system:** prerequisite-aware roadmaps, budget-aware planning, editable tasks, deletion recovery, persistent focus timer, XP, achievements, activity analytics and a contextual rule-based assistant.
+- **Digital Career Twin:** an explainable index connecting role-weighted skills, unique assessment evidence, portfolio completeness and recorded learning activity. Every component exposes its source and limitations.
+- **Future Simulator:** live 30/90/180/365-day estimates, adjustable study rhythm, four-career comparison, saved scenarios, assumption breakdowns, reports and scenario-to-planner actions.
+- **Skill Universe:** prerequisite constellation, zoom/pan/reset, keyboard navigation, touch scrolling, filtered list view, evidence-informed proficiency and linked practice.
+- **Career DNA:** five-dimensional self-reflection, strengths, development areas and four exploratory recommendations. Reflections also influence learning allocation.
+- **Adaptive Interview Studio:** 16 foundation and 12 advanced questions, evidence-based sequencing, timed assessments, explanations, STAR writing feedback, optional browser speech recognition and three executable JavaScript challenges.
+- **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, text import and downloadable reports.
+- **Daily operating system:** prerequisite-aware roadmaps, budget-aware planning, editable tasks, deletion recovery, persistent focus timer, XP, achievements, actual activity analytics and a contextual rule-based assistant.
 - **Portfolio builder:** live preview, project editing and standalone HTML website export.
+- **Guided experience:** six connected stops in a clearly labelled synthetic workspace. Exiting restores the user's saved workspace; demo changes never replace it.
 
-Dark/light themes, command palette, JSON backup/restore and local reset are included. Sample data is labelled. No login, backend, credentials, paid APIs or runtime packages are required.
+Dark/light themes, command palette, JSON backup/restore and local reset are included. Desktop cursor lighting, magnetic buttons, subtle perspective/parallax, text reveals and chart traces respect reduced motion and touch capabilities. Fonts are local, with bundled SIL Open Font Licenses.
 
-Interview sessions, coding drafts and answers for each HR prompt survive reloads. Local changes synchronize between tabs. Chart points support keyboard inspection, and the mobile simulator keeps its estimate visible while inputs change.
+## Architecture and privacy
+
+The static frontend uses plain JavaScript, CSS, SVG and a short-lived Web Worker for coding exercises. It requires no runtime packages or external AI calls. Existing version-1 browser data migrates without changing its storage key or losing self-reported skill baselines.
+
+Optional manual guest sync uses a separate **[Embarko service](https://lifepilot-ai-sync.embarko.app/api/health)**: Python standard-library HTTP API and SQLite under `DATA_DIR`. Relationships, foreign keys, indexes, transactional revision checks, additive versioned migrations and three recent workspace snapshots are implemented. Later migrations first create a local SQLite backup. No Dockerfile or runtime dependencies are required.
+
+Sync is explicitly enabled in Settings. Random browser-held access credentials are stored only as hashes on the server. Resume/JD text, HR drafts, coding drafts, in-progress quiz answers and contact email are excluded on both client and server. Restore downloads a local backup first and retains local private drafts. CORS is restricted, request sizes and rates are bounded, and stale uploads return a conflict instead of silently replacing newer data.
+
+Guest access is browser-bound: there is no email account, recovery flow or automatic cross-device sync. Ordinary workspace exports exclude the sync credential. Clearing browser data may lose cloud access. Download backups regularly: **Embarko provides no managed database backups**; snapshots and migration copies on the same volume do not replace an independent backup. Cloud deletion retains the browser copy, while local reset retains any separately enabled cloud copy.
 
 ## Run locally
 
-Serve this folder with any static web server, for example:
+Serve the frontend:
 
 ```sh
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173`. `CareerForge.html` and `index.html` are identical entry points. The app uses plain JavaScript, CSS, SVG and Web Workers.
+Open `http://127.0.0.1:4173`. `CareerForge.html` and `index.html` are identical entry points. To exercise optional sync locally, run `python backend/main.py` in a second terminal. It defaults to port 4174 and ignored `backend/.local-data/`. Hosted deployments use Embarko's `PORT` and `DATA_DIR` environment variables. `config.js` selects the local API on localhost and the public companion service elsewhere.
 
 ## Verification
 
-`tests/qa.cjs` runs browser integration workflows using Playwright (QA dependency only). Point `PLAYWRIGHT_MODULE` at an installed Playwright package and, if necessary, `CHROME_PATH` at Chrome; then run `node tests/qa.cjs [base-url]`. Reports and screenshots go to ignored `test-results/`.
+Browser scripts use Playwright as a QA dependency only. Set `PLAYWRIGHT_MODULE` to its installed module when necessary and `CHROME_PATH` to a Chromium-based browser. `tests/audit.cjs` also requires `axe-core` alongside Playwright. Neither package is shipped with the application. Tests use synthetic, isolated browser contexts and cloud workspaces.
 
-Checks cover onboarding, simulator arithmetic, prerequisites, task and timer state, interview scoring/expiry, 13 coding cases, error/timeout handling, resume analysis, portfolio exports, import validation, persistence, keyboard interaction and all 12 screens at 320/390/768/1440px.
+```sh
+node tests/qa.cjs [base-url]
+node tests/audit.cjs [base-url]
+node tests/production.cjs [base-url]
+node tests/upgrade.cjs [base-url]
+python tests/backend_test.py
+```
 
-`node tests/audit.cjs [base-url]` adds malformed-backup, injection, CSV safety, draft recovery, cross-tab, touch, reduced-motion and WCAG A/AA checks. It requires `axe-core` alongside the QA Playwright package. Both packages are used only for testing; neither is shipped with the app. Automated accessibility checks do not replace manual assistive-technology testing.
-
-`node tests/production.cjs [base-url]` verifies SEO metadata, sharing images, favicons, local fonts, the complete interview question bank and core workflows with outside origins blocked.
+These cover module workflows, independent score calculations, all 28 question answers, 13 coding cases, timers, exports/imports, injection and malformed-data handling, multi-tab persistence, guided-demo isolation, responsive layouts, automated accessibility in both themes, motion preferences and actual browser-to-API sync. Python tests start real HTTP processes and inspect SQLite relationships, isolation, revision conflicts, backups, deletion, redaction and restart persistence. Reports and screenshots are ignored under `test-results/`. Automated accessibility checks do not replace manual assistive-technology testing.
 
 ## Honest boundaries
 
-Career recommendations are exploratory self-reflections. Simulations use illustrative, unvalidated learning constants; they do not predict hiring or salary. Resume matching uses a fixed vocabulary, not an ATS integration. Pilot uses explicit rules rather than generative AI.
+Career recommendations and the Twin index are exploratory, unvalidated learning guides. Twin weights are 70% role-weighted skills, 15% unique-question accuracy, 10% portfolio completeness and 5% active-day consistency. Assessment evidence contributes up to 25% of a related proficiency; repeated questions replace evidence. Simulations use illustrative learning constants and never predict hiring or salary. Resume matching uses a fixed vocabulary, not an ATS integration.
 
-Personal data stays in localStorage and does not sync between devices. Export backups before clearing browser data. Speech support depends on browser permissions and may use the browser vendor’s external speech service. Typed practice always works. Actual microphone transcription is not covered by automated tests. Resume input supports pasted text and `.txt`, not PDF/Word. Typography is served locally under the bundled SIL Open Font Licenses, with system font fallbacks.
+Pilot uses explicit rules. Embarko native AI, memory, analytics and public file storage were evaluated; no paid integration, generative provider or third-party tracking has been enabled. Private backups are returned only through authorized API responses, never public storage URLs. No Gemini/Nemotron credentials are configured.
+
+Speech depends on browser permissions and may use the browser vendor's external speech service. Typed practice always works; actual microphone transcription is not covered by automated tests. Resume import supports pasted text and `.txt`, not PDF/Word. Chrome and Edge are tested; Safari and Firefox are not verified.
 
 ## Deployment
 
-Hosted only on Embarko as a static app, following its quickstart. No Dockerfile or build step. `embarko.json` records the app identity; deployment credentials and temporary claim links are excluded from source control.
+Both applications are hosted exclusively on Embarko and permanently claimed. The original frontend identity and URL are retained; its static kind stays unchanged. `embarko.json` and `backend/embarko.json` identify the two apps. Deployment keys, private data, databases and claim links are excluded from source control. Public access requires no Embarko login. The challenge video, public post and entry submission remain separate participant steps.

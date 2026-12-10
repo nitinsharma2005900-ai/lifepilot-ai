@@ -116,12 +116,12 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
     await click('clear-resume');await click('confirm-clear-resume');assert.equal((await state()).resume.text,'');
     record('JSON backup export, restore confirmation, invalid import rejection & resume clearing');
 
-    const names=['welcome','overview','simulator','universe','dna','roadmap','planner','studio','resume','portfolio','analytics','settings'];
+    const names=['welcome','overview','twin','simulator','universe','dna','roadmap','planner','studio','resume','portfolio','analytics','settings'];
     for(const [label,width,height] of [['mobile',390,844],['small-mobile',320,740],['tablet',768,1024],['desktop',1440,1000]]){
       await page.setViewportSize({width,height});for(const name of names){await go(name);const dims=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,inner:innerWidth}));assert.ok(dims.scroll<=dims.inner+1,`${label}/${name} overflows: ${JSON.stringify(dims)}`);assert.ok((await page.locator('#page').innerText()).length>80);}
       if(label==='mobile'){await go('overview');await click('nav-toggle');await page.locator('.sidebar a[href="#universe"]').click();await page.locator('#skill-detail').waitFor();assert.equal(await page.locator('body').evaluate(e=>e.classList.contains('nav-open')),false);await page.screenshot({path:'test-results/mobile-universe.png',fullPage:true});}
     }
-    record('All 12 pages at 320, 390, 768 & 1440px; no horizontal overflow; mobile drawer navigation');
+    record('All 13 pages at 320, 390, 768 & 1440px; no horizontal overflow; mobile drawer navigation');
 
     await go('settings');await click('reset');await click('confirm-reset');assert.equal((await state()).tasks.length,0);assert.equal((await state()).demo,false);
     await click('onboard');await page.fill('#ob-name','Taylor');await page.selectOption('#ob-role','product');await page.fill('#ob-goal','Design a thoughtful product case study');await page.locator('#onboard-form button[type="submit"]').click();await page.selectOption('#ob-hours','1.5');await page.selectOption('#ob-start','clean');await page.locator('#onboard-form button[type="submit"]').click();await page.locator('h1').waitFor();

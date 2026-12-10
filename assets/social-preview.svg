@@ -38,7 +38,7 @@
   <text x="758" y="177" fill="#aaa5b0" font-size="9" letter-spacing="3">POSSIBILITY</text>
   <text x="943" y="504" fill="#d8bc8d" font-size="9" letter-spacing="2.5">YOUR NEXT CHAPTER</text>
   <g transform="translate(69 494)">
-    <rect width="142" height="39" rx="19" fill="#d8bc8d09" stroke="#d8bc8d44"/><text x="71" y="25" text-anchor="middle" fill="#d8bc8d" font-size="15">Career DNA</text>
+    <rect width="142" height="39" rx="19" fill="#d8bc8d09" stroke="#d8bc8d44"/><text x="71" y="25" text-anchor="middle" fill="#d8bc8d" font-size="15">Career Twin</text>
     <rect x="154" width="184" height="39" rx="19" fill="#d8bc8d09" stroke="#d8bc8d44"/><text x="246" y="25" text-anchor="middle" fill="#d8bc8d" font-size="15">Future Simulator</text>
     <rect x="350" width="160" height="39" rx="19" fill="#b69af40b" stroke="#b69af444"/><text x="430" y="25" text-anchor="middle" fill="#b69af4" font-size="15">Skill Universe</text>
   </g>

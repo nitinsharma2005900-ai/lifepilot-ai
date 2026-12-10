@@ -8,3 +8,10 @@ playwright-report/
 deployment-response.json
 deploy-body.json
 *.log
+__pycache__/
+backend/.local-data/
+*.sqlite*
+*.db
+*.db-*
+backend/.embarko-base
+backend/deployment-response.json
