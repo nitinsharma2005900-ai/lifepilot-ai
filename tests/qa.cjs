@@ -24,7 +24,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
     await page.goto(base); await page.locator('[data-action="enter"]').waitFor();
     assert.match(await page.title(),/Design Your Future/);
     await page.screenshot({path:'test-results/landing.png',fullPage:true});
-    await click('enter'); await page.locator('h1').waitFor();
+    await click('enter'); await readyRoute(page);await page.locator('h1').waitFor();
     assert.match(await page.locator('h1').textContent(),/Alex/);
     assert.equal((await state()).demo,true);
     record('Landing → labeled demo workspace');
@@ -125,7 +125,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
     record('All 13 pages at 320, 390, 768 & 1440px; no horizontal overflow; mobile drawer navigation');
 
     await go('settings');await click('reset');await click('confirm-reset');assert.equal((await state()).tasks.length,0);assert.equal((await state()).demo,false);
-    await click('onboard');await page.fill('#ob-name','Taylor');await page.selectOption('#ob-role','product');await page.fill('#ob-goal','Design a thoughtful product case study');await page.locator('#onboard-form button[type="submit"]').click();await page.selectOption('#ob-hours','1.5');await page.selectOption('#ob-start','clean');await page.locator('#onboard-form button[type="submit"]').click();await page.locator('h1').waitFor();
+    await click('onboard');await page.fill('#ob-name','Taylor');await page.selectOption('#ob-role','product');await page.fill('#ob-goal','Design a thoughtful product case study');await page.locator('#onboard-form button[type="submit"]').click();await page.selectOption('#ob-hours','1.5');await page.selectOption('#ob-start','clean');await page.locator('#onboard-form button[type="submit"]').click();await readyRoute(page);await page.locator('h1').waitFor();
     assert.match(await page.locator('h1').innerText(),/Taylor/);assert.equal((await state()).profile.role,'product');assert.equal((await state()).demo,false);assert.equal(Object.values((await state()).skills).reduce((a,b)=>a+b,0),0);await page.reload();assert.match(await page.locator('h1').innerText(),/Taylor/);
     record('Reset, complete 2-step personalized onboarding, clean data & reload persistence');
     assert.deepEqual(errors,[]);record('No JavaScript page errors or application console errors');
