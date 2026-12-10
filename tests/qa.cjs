@@ -1,3 +1,4 @@
+const {readyRoute}=require('./ready.cjs');
 /* Browser integration checks. Requires Playwright, used for QA only. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -13,8 +14,8 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
   const page = await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/fonts.googleapis|net::ERR/.test(m.text()))errors.push(m.text());});
-  const click = (action,extra='')=>page.locator(`[data-action="${action}"]${extra}`).first().click();
-  const go = async name=>{await page.goto(base+'/#'+name);await page.locator('#page').waitFor();};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const go = async name=>{await page.goto(base+'/#'+name);await page.locator('#page').waitFor();await readyRoute(page);};
   const state = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifepilot-v1')));
   const setRange = (id,value)=>page.locator('#'+id).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},String(value));
   const checkDownload = async (action,name)=>{const pending=page.waitForEvent('download');await click(action);const dl=await pending;assert.ok(dl.suggestedFilename().includes(name));const dest=path.join('test-results',dl.suggestedFilename());await dl.saveAs(dest);return fs.readFileSync(dest,'utf8');};

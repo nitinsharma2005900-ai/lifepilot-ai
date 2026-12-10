@@ -1,3 +1,4 @@
+const {readyRoute}=require('./ready.cjs');
 /* Real document parsing, malicious fixtures, new question keys and tour interaction. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.tmpdir(),'lifepilot-qa/node_modules/playwright'));
@@ -7,7 +8,7 @@ const record=name=>{results.push({name});console.log('PASS',name);};
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
-  const click=action=>page.locator(`[data-action="${action}"]`).first().click(),go=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();},fixture=name=>path.resolve('test-results/fixtures',name);
+  const click=async action=>{await page.locator(`[data-action="${action}"]`).first().click();await readyRoute(page);},go=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);},fixture=name=>path.resolve('test-results/fixtures',name);
   await go('resume');assert.equal(requests.some(r=>r.url.includes('vendor/pdfjs')),false);await page.fill('#resume-text','Existing private draft');await page.fill('#resume-jd','JavaScript SQL');
   await page.setInputFiles('#resume-file',fixture('resume.pdf'));await page.locator('#resume-import-preview').waitFor();assert.match(await page.locator('#resume-import-preview').inputValue(),/20 users/);assert.equal(await page.locator('#resume-text').inputValue(),'Existing private draft');await click('modal-close');assert.equal(await page.locator('#resume-text').inputValue(),'Existing private draft');assert.equal(await page.evaluate(()=>localStorage.getItem('pdf-executed')),null);
   await page.setInputFiles('#resume-file',fixture('resume.pdf'));await click('resume-import-apply');assert.match(await page.locator('#resume-text').inputValue(),/JavaScript/);assert.equal(await page.locator('#resume-jd').inputValue(),'JavaScript SQL');await page.reload();assert.match(await page.locator('#resume-text').inputValue(),/20 users/);

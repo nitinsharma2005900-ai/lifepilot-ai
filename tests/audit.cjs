@@ -1,3 +1,4 @@
+const {readyRoute}=require('./ready.cjs');
 /* Final regression, input hardening, accessibility and mobile interaction checks. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -14,8 +15,8 @@ const record = (name, detail) => {results.push({name, detail});console.log('PASS
   const page = await context.newPage();
   const observe = p => {p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/net::ERR|fonts\.google/.test(m.text()))consoleErrors.push(m.text());});};
   observe(page);
-  const click = (action,extra='')=>page.locator(`[data-action="${action}"]${extra}`).first().click();
-  const go = async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const go = async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);};
   const state = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifepilot-v1')));
   const seed = async (value,route='settings')=>{await page.evaluate(v=>localStorage.setItem('lifepilot-v1',JSON.stringify(v)),value);await page.reload();await go(route);};
   const importData = async value=>{await go('settings');await page.setInputFiles('#backup-file',{name:'audit.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});await click('confirm-import');};

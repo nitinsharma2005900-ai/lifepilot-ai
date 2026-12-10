@@ -1,3 +1,4 @@
+const {readyRoute}=require('./ready.cjs');
 /* Release metadata, local dependencies, navigation and full question-bank checks. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.tmpdir(),'lifepilot-qa/node_modules/playwright'));
@@ -10,8 +11,8 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   // Prove that core features render and work with outside origins blocked.
   const blocked=[];await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol))return route.continue();blocked.push(url.origin);return route.abort();});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  const click=(action,extra='')=>page.locator(`[data-action="${action}"]${extra}`).first().click();
-  const navigate=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const navigate=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);};
   await page.goto(base);await page.locator('[data-action="enter"]').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),publicUrl);
