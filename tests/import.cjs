@@ -5,7 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.tmpdir(),'l
 const base=process.argv[2]||'http://127.0.0.1:4173',results=[],errors=[];let browser;
 const record=name=>{results.push({name});console.log('PASS',name);};
 (async()=>{
-  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  browser=await chromium.launch({headless:true,args:process.env.QA_SOFTWARE_GL?['--use-angle=swiftshader']:[],executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),requests=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
   const click=async action=>{await page.locator(`[data-action="${action}"]:visible`).first().click();await readyRoute(page);},go=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);},fixture=name=>path.resolve('test-results/fixtures',name);

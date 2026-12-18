@@ -1,25 +1,26 @@
-# LifePilot AI - Design Your Future
+# LifePilot AI 3.0 - The Future Experience
 
 A browser-first career and life operating system. Connect learning evidence to a Career Twin, compare possible futures and turn the next decision into a sustainable daily plan.
 
 **[Open LifePilot AI](https://lifepilot-ai-studio.embarko.app)** - Permanently claimed on Embarko. No compulsory login.
 
-![LifePilot AI ? Your future, worth designing](assets/preview.png)
+![LifePilot AI - The Living Career Universe](assets/preview.png)
 
 ## The experience
 
-The public homepage is a photographic field guide: a cinematic studio opening, four original career stories, an interactive Future Lab and an explainable Career Twin using saved progress. Career exploration is temporary until the user explicitly transfers a scenario to the workspace. The existing workspace remains directly accessible.
+The public homepage opens with the Living Career Universe: genuine local Three.js/WebGL geometry, original copper architecture, glass, interactive career destinations and a growth core driven by saved readiness. Pointer camera movement, drag rotation, a scroll-responsive view and an accessible fallback connect to the same four career stories, Future Lab and explainable Career Twin. Career exploration is temporary until the user explicitly transfers a scenario to the workspace. The existing workspace remains directly accessible.
 
 Original AI-generated photography is stored under `assets/photography/`, with responsive AVIF/WebP variants, lazy loading and mobile art direction. The panoramic master is 2172 x 724; portrait masters range from 1024 x 1536 to 1086 x 1448. These are native generated dimensions, not upscaled 4K claims. Source PNGs and the provenance/dimension manifest are retained; original PNGs are excluded from deployment uploads.
 
 ## Explore
 
 - **Digital Career Twin:** an explainable index connecting role-weighted skills, unique assessment evidence, portfolio completeness and recorded learning activity. Every component exposes its source and limitations.
-- **Future Simulator:** live 30/90/180/365-day estimates, adjustable study rhythm, four-career comparison, saved scenarios, assumption breakdowns, reports and scenario-to-planner actions.
-- **Skill Universe:** prerequisite constellation, zoom/pan/reset, keyboard navigation, touch scrolling, filtered list view, evidence-informed proficiency and linked practice.
+- **Future Simulator:** live 30/90/180/365-day estimates, adjustable study rhythm, four-career comparison, saved scenarios, transparent conservative/current/optimistic consistency checks, assumption breakdowns, reports and scenario-to-planner actions.
+- **Skill Universe:** prerequisite constellation, search, individually draggable nodes, zoom/pan/reset, keyboard navigation, touch scrolling, filtered list view, evidence-informed proficiency and linked practice.
 - **Career DNA:** five-dimensional self-reflection, strengths, development areas and four exploratory recommendations. Reflections also influence learning allocation.
 - **Adaptive Interview Studio:** 40 technical questions across 10 topics, plus eight HR prompts, evidence-based sequencing, timed assessments, explanations, STAR writing feedback, optional browser speech recognition and three executable JavaScript challenges.
 - **Resume Intelligence:** local keyword coverage, missing terms, writing suggestions, local TXT/PDF/DOCX extraction with a review-before-replace preview, and downloadable reports.
+- **Pilot AI:** fourteen curated local knowledge topics, keyword-based retrieval, topic follow-up, workspace-aware rules, readable code examples and reference links. Confirmed task/plan actions, comparison, assessment entry, optional consented browser voice input, on-device English read-aloud when available, copy/export/retry, adjustable panel and full-screen mode. Conversation memory needs explicit consent, stays in a separate browser key and is excluded from cloud sync and workspace backups. No generative model is configured.
 - **Daily operating system:** prerequisite-aware roadmaps, budget-aware planning, editable tasks, deletion recovery, persistent focus timer, XP, achievements, actual activity analytics and a contextual rule-based assistant.
 - **Portfolio builder:** live preview, project editing and standalone HTML website export.
 - **Guided experience:** six connected stops in a clearly labelled synthetic workspace. Exiting restores the user's saved workspace; demo changes never replace it.
@@ -28,7 +29,7 @@ Dark/light themes, command palette, JSON backup/restore and local reset are incl
 
 ## Architecture and privacy
 
-The static frontend uses plain JavaScript, CSS, SVG and a short-lived Web Worker for coding exercises. It requires no runtime package installation or external AI calls. Existing version-1 browser data migrates without changing its storage key or losing self-reported skill baselines.
+The static frontend uses plain JavaScript, CSS, SVG, one locally vendored MIT-licensed Three.js module and a short-lived Web Worker for coding exercises. The renderer is imported only for the public sculpture or an opened assistant; a small original prefiltered studio texture avoids runtime reflection preparation. Capable desktops use physical metal/glass materials; mobile, integrated and software renderers use lighter cube reflections and specular lighting. Expensive effects adapt to device capabilities; render loops stop when idle, offscreen or hidden and respect reduced motion. It requires no runtime package installation or external AI calls. Existing version-1 browser data migrates without changing its storage key or losing self-reported skill baselines.
 
 Optional manual guest sync uses a separate **[Embarko service](https://lifepilot-ai-sync.embarko.app/api/health)**: Python standard-library HTTP API and SQLite under `DATA_DIR`. Relationships, foreign keys, indexes, transactional revision checks, additive versioned migrations and three recent workspace snapshots are implemented. Later migrations first create a local SQLite backup. No Dockerfile or runtime dependencies are required.
 
@@ -48,7 +49,7 @@ Open `http://127.0.0.1:4173`. `CareerForge.html` and `index.html` are identical 
 
 ## Verification
 
-Browser scripts use Playwright as a QA dependency only. Set `PLAYWRIGHT_MODULE` to its installed module when necessary and `CHROME_PATH` to a Chromium-based browser. `tests/audit.cjs` also requires `axe-core` alongside Playwright. Neither package is shipped with the application. Tests use synthetic, isolated browser contexts and cloud workspaces.
+Browser scripts use Playwright as a QA dependency only. Set `PLAYWRIGHT_MODULE` to its installed module when necessary and `CHROME_PATH` to a Chromium-based browser. `tests/audit.cjs` also requires `axe-core` alongside Playwright. Neither package is shipped with the application. `QA_SOFTWARE_GL=1` explicitly selects SwiftShader for deterministic WebGL checks. The Windows headless Intel driver was separately found to stall even on a minimal one-cube fixture; software-renderer timings do not establish hardware 60 FPS performance. Tests use synthetic, isolated browser contexts and cloud workspaces.
 
 ```sh
 node tests/qa.cjs [base-url]
@@ -58,6 +59,7 @@ node tests/upgrade.cjs [base-url]
 python tests/make_fixtures.py
 node tests/import.cjs [base-url]
 node tests/experience.cjs [base-url]
+node tests/future.cjs [base-url]
 python tests/backend_test.py
 ```
 

@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">LifePilot AI — Design Your Future</title><desc id="desc">An original photographic field guide to your future, with a Career Twin, Future Lab and connected learning workspace.</desc>
-<defs><linearGradient id="shade"><stop stop-color="#1b1714" stop-opacity=".95"/><stop offset="1" stop-color="#1b1714" stop-opacity=".15"/></linearGradient><style>@font-face{font-family:Manrope;src:url('fonts/manrope-latin.woff2')}text{font-family:Manrope,Arial,sans-serif}</style></defs>
-<image href="photography/hero-2172.webp" width="1200" height="630" preserveAspectRatio="xMaxYMid slice"/>
-<path fill="url(#shade)" d="M0 0h1200v630H0z"/><rect x="24" y="24" width="1152" height="582" rx="8" stroke="#dfbb9844" fill="none"/>
-<text x="65" y="92" fill="#f6ebdc" font-size="30" font-weight="700">LifePilot<tspan fill="#d5aa85" font-size="13" dx="8" dy="-12">AI</tspan></text>
-<text x="65" y="165" fill="#d7af8c" font-size="11" letter-spacing="3">A FIELD GUIDE TO YOUR NEXT CHAPTER</text>
-<text x="60" y="285" fill="#fff4e5" font-size="85" letter-spacing="-5">Your future.</text>
-<text x="60" y="385" fill="#e2bb99" style="font-family:Georgia,serif;font-style:italic" font-size="87" letter-spacing="-4">Worth designing.</text>
-<text x="65" y="450" fill="#e6d7c6" font-size="17">A little clarity. A new direction. A life that feels more like you.</text>
-<path d="M65 503h1070" stroke="#d5aa8555"/>
-<text x="65" y="545" fill="#e6c09a" font-size="12" letter-spacing="1">CAREER TWIN · FUTURE LAB · SKILL UNIVERSE</text>
-<text x="1135" y="545" text-anchor="end" fill="#e6d7c6" font-size="11">lifepilot-ai-studio.embarko.app</text>
+<title id="title">LifePilot AI 3.0 - The Future Experience</title><desc id="desc">The original Living Career Universe: copper architectural portals, connected career destinations and a private learning workspace.</desc>
+<defs><style>@font-face{font-family:Manrope;src:url('fonts/manrope-latin.woff2')}text{font-family:Manrope,Arial,sans-serif}</style><linearGradient id="fade"><stop stop-color="#211a24"/><stop offset="1" stop-color="#211a24" stop-opacity="0"/></linearGradient></defs>
+<path fill="#211a24" d="M0 0h1200v630H0z"/>
+<image href="living-universe-preview.webp" x="470" y="40" width="760" height="560" preserveAspectRatio="xMidYMid slice"/>
+<path fill="url(#fade)" d="M420 0h210v630H420z"/>
+<rect x="30" y="30" width="1140" height="570" rx="10" stroke="#bc947044" fill="none"/>
+<image href="../brand.svg" x="64" y="62" width="40" height="40"/>
+<text x="118" y="95" font-size="28" fill="#f2e9da" font-weight="700" letter-spacing="-1.2">LifePilot</text><text x="250" y="77" font-size="10" fill="#d3a6b8">AI / 3.0</text>
+<text x="64" y="192" font-size="10" fill="#dbb49a" letter-spacing="3">THE LIVING CAREER UNIVERSE</text>
+<text x="57" y="299" font-size="93" fill="#f2e9da" letter-spacing="-6">Become</text>
+<text x="61" y="395" font-size="88" fill="#daab87" style="font-family:Georgia,serif" font-style="italic" letter-spacing="-5">what's next.</text>
+<text x="65" y="452" font-size="16" fill="#cabcc9">Real skills. Possible futures. Your next move.</text>
+<text x="65" y="552" font-size="10" fill="#bdacbc" letter-spacing="2">CAREER TWIN / FUTURE LAB / PILOT AI</text>
+<text x="870" y="558" font-size="10" fill="#dfc7b4">lifepilot-ai-studio.embarko.app</text>
 </svg>

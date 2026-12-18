@@ -5,7 +5,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||path.join(os.tmpdir(),'l
 const base=(process.argv[2]||'http://127.0.0.1:4173').replace(/\/$/,''),results=[],errors=[];let browser;
 const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name,detail||'');};
 (async()=>{
-  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  browser=await chromium.launch({headless:true,args:process.env.QA_SOFTWARE_GL?['--use-angle=swiftshader']:[],executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
   const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}:visible`).first().click();await readyRoute(page);};
   const go=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);};

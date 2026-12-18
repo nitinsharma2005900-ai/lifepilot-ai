@@ -9,7 +9,7 @@ const base = process.argv[2] || 'http://127.0.0.1:4173';
 const results = [], errors = [];
 const record = (name, detail) => { results.push({name, detail}); console.log('PASS',name,detail||''); };
 (async () => {
-  const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  const browser = await chromium.launch({headless:true,args:process.env.QA_SOFTWARE_GL?['--use-angle=swiftshader']:[], executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context = await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
   const page = await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
@@ -107,7 +107,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
 
     await go('analytics');assert.equal(await page.locator('.heat-cell').count(),56);assert.ok((await page.locator('.achievement:not(.locked)').count())>=4);assert.equal(await page.locator('.data-table tbody tr').count(),2);await checkDownload('export-activity','activity');
     await page.keyboard.press('Control+k');await page.fill('#command-input','SQL');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');await page.locator('#skill-detail h2').waitFor();assert.match(await page.locator('#skill-detail h2').innerText(),/SQL/);
-    await click('assistant');await click('assistant-suggest','[data-text="Explain my projection"]');assert.match(await page.locator('.message').last().innerText(),/illustrative estimate/);await page.fill('#assistant-input','What should I learn next?');await page.locator('#assistant-form button').click();assert.match(await page.locator('.message').last().innerText(),/highest-impact skill/);await page.locator('#assistant [data-action="assistant"]').click();
+    await click('assistant');await click('assistant-suggest','[data-text="Explain my projection"]');assert.match(await page.locator('.message').last().innerText(),/illustrative estimate/);await page.fill('#assistant-input','What should I learn next?');await page.locator('#assistant-form button[type=submit]').click();assert.match(await page.locator('.message').last().innerText(),/highest-impact skill/);await page.locator('#assistant [data-action="assistant"]').click();
     await click('theme');assert.equal(await page.locator('html').getAttribute('data-theme'),'light');await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'light');await click('theme');
     record('Analytics heatmap, earned achievements, session history, CSV, command keyboard navigation, contextual assistant & theme persistence');
 

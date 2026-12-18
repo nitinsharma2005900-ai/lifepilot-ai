@@ -6,7 +6,7 @@ const base=(process.argv[2]||'http://127.0.0.1:4173').replace(/\/$/,''),publicUr
 const results=[],errors=[];let browser;
 const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name,detail||'');};
 (async()=>{
-  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  browser=await chromium.launch({headless:true,args:process.env.QA_SOFTWARE_GL?['--use-angle=swiftshader']:[],executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
   // Prove that core features render and work with outside origins blocked.
   const blocked=[];await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol))return route.continue();blocked.push(url.origin);return route.abort();});
@@ -39,8 +39,8 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   record('Local variable fonts load with outside origins blocked',fonts);
 
   await click('enter');await navigate('resume');await page.fill('#resume-text','A focused professional profile.');await page.fill('#resume-jd','A pottery role involving clay and ceramics.');await page.locator('#resume-form button[type="submit"]').click();assert.match(await page.locator('#resume-result').innerText(),/N\/A/);
-  await page.getByRole('button',{name:'Open Pilot assistant',exact:true}).click();await page.fill('#assistant-input','Review my resume');await page.locator('#assistant-form button').click();assert.match(await page.locator('.message').last().innerText(),/no recognized keywords/);assert.doesNotMatch(await page.locator('.message').last().innerText(),/%/);
-  await page.fill('#assistant-input','Explain the details');await page.locator('#assistant-form button').click();assert.match(await page.locator('.message').last().innerText(),/I can help/);await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Open Pilot assistant',exact:true}).click();await page.fill('#assistant-input','Review my resume');await page.locator('#assistant-form button[type=submit]').click();assert.match(await page.locator('.message').last().innerText(),/no recognized keywords/);assert.doesNotMatch(await page.locator('.message').last().innerText(),/%/);
+  await page.fill('#assistant-input','Explain the details');await page.locator('#assistant-form button[type=submit]').click();assert.match(await page.locator('.message').last().innerText(),/I can help/);await page.keyboard.press('Escape');
   await click('theme');assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f4f1eb');await page.reload();assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#f4f1eb');await click('theme');assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'),'#111113');
   record('Assistant handles unscorable resumes honestly, avoids substring intent collisions, and browser theme colour persists');
 
@@ -50,7 +50,7 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   record('All 16 foundation questions and All Topics format match independent answer keys; all-wrong session scores 0%', '8 sessions · 25 answer checks');
 
   for(const route of ['overview','simulator','universe','dna','roadmap','planner','studio','resume','portfolio','analytics','settings']){const link=page.locator(`.sidebar a[href="#${route}"]`),label=(await link.innerText()).trim();await link.click();await page.locator('.breadcrumbs b').filter({hasText:label}).waitFor();assert.ok((await page.locator('#page').innerText()).length>80);}
-  await page.locator('.brand').click();await page.locator('h1').filter({hasText:'Your future.'}).waitFor();await page.locator('.public-header a[href="#twin"]:visible').click();await readyRoute(page);await page.locator('.sidebar a[href="#simulator"]').click();await page.locator('#sim-focus').waitFor();for(const value of ['technical','people','balanced']){await page.selectOption('#sim-focus',value);assert.ok(Number((await page.locator('.big-number').innerText()).replace(/[^0-9]/g,''))<=100);}
+  await page.locator('.brand').click();await page.locator('h1').filter({hasText:'Become'}).waitFor();await page.locator('.public-header a[href="#twin"]:visible').click();await readyRoute(page);await page.locator('.sidebar a[href="#simulator"]').click();await page.locator('#sim-focus').waitFor();for(const value of ['technical','people','balanced']){await page.selectOption('#sim-focus',value);assert.ok(Number((await page.locator('.big-number').innerText()).replace(/[^0-9]/g,''))<=100);}
   await page.locator('.sidebar a[href="#universe"]').click();await page.locator('.universe-svg').waitFor();for(const [group,count] of [['Foundation',3],['Build',4],['Data',3],['People',2],['All',12]]){await click('universe-filter',`[data-group="${group}"]`);assert.equal(await page.locator('.skill-node:not(.dim)').count(),count);}
   for(const id of ['logic','html','js','react','python','sql','api','dsa','design','communication','ml','systems']){await click('skill',`[data-id="${id}"]`);assert.equal(await page.locator('.skill-node.selected').getAttribute('data-id'),id);}
   assert.deepEqual(errors,[]);record('All navigation links, simulator emphases, skill filters and 12 nodes work with third-party requests blocked');
