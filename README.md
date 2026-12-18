@@ -4,7 +4,7 @@ A browser-first career and life operating system. Connect learning evidence to a
 
 **[Open LifePilot AI](https://lifepilot-ai-studio.embarko.app)** - Permanently claimed on Embarko. No compulsory login.
 
-![LifePilot AI Career Twin](assets/preview.png)
+![LifePilot AI ? Your future, worth designing](assets/preview.png)
 
 ## The experience
 
