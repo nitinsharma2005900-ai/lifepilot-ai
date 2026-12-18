@@ -14,7 +14,7 @@ const record = (name, detail) => { results.push({name, detail}); console.log('PA
   const page = await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error'&&!/fonts.googleapis|net::ERR/.test(m.text()))errors.push(m.text());});
-  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}:visible`).first().click();await readyRoute(page);};
   const go = async name=>{await page.goto(base+'/#'+name);await page.locator('#page').waitFor();await readyRoute(page);};
   const state = ()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifepilot-v1')));
   const setRange = (id,value)=>page.locator('#'+id).evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));},String(value));

@@ -7,7 +7,7 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
 (async()=>{
   browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
   const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}:visible`).first().click();await readyRoute(page);};
   const go=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);};
   const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lifepilot-v1')));
   await go('welcome');await click('enter');const legacy=await state();delete legacy.skillBaseline;delete legacy.evidence;delete legacy.challengeEvidence;delete legacy.readinessHistory;legacy.profile.name='Legacy Explorer';

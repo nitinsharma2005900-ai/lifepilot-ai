@@ -6,6 +6,12 @@ A browser-first career and life operating system. Connect learning evidence to a
 
 ![LifePilot AI Career Twin](assets/preview.png)
 
+## The experience
+
+The public homepage is a photographic field guide: a cinematic studio opening, four original career stories, an interactive Future Lab and an explainable Career Twin using saved progress. Career exploration is temporary until the user explicitly transfers a scenario to the workspace. The existing workspace remains directly accessible.
+
+Original AI-generated photography is stored under `assets/photography/`, with responsive AVIF/WebP variants, lazy loading and mobile art direction. The panoramic master is 2172 x 724; portrait masters range from 1024 x 1536 to 1086 x 1448. These are native generated dimensions, not upscaled 4K claims. Source PNGs and the provenance/dimension manifest are retained; original PNGs are excluded from deployment uploads.
+
 ## Explore
 
 - **Digital Career Twin:** an explainable index connecting role-weighted skills, unique assessment evidence, portfolio completeness and recorded learning activity. Every component exposes its source and limitations.
@@ -51,6 +57,7 @@ node tests/production.cjs [base-url]
 node tests/upgrade.cjs [base-url]
 python tests/make_fixtures.py
 node tests/import.cjs [base-url]
+node tests/experience.cjs [base-url]
 python tests/backend_test.py
 ```
 

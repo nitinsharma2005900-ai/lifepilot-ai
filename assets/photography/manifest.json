@@ -1,0 +1,197 @@
+{
+  "hero": {
+    "origin": "Original AI-generated panoramic editorial photograph for LifePilot; illustrative scene.",
+    "nativeWidth": 2172,
+    "nativeHeight": 724,
+    "variants": [
+      {
+        "path": "hero-640.webp",
+        "width": 640,
+        "bytes": 17396
+      },
+      {
+        "path": "hero-640.avif",
+        "width": 640,
+        "bytes": 15404
+      },
+      {
+        "path": "hero-1100.webp",
+        "width": 1100,
+        "bytes": 44464
+      },
+      {
+        "path": "hero-1100.avif",
+        "width": 1100,
+        "bytes": 40497
+      },
+      {
+        "path": "hero-1672.webp",
+        "width": 1672,
+        "bytes": 92494
+      },
+      {
+        "path": "hero-1672.avif",
+        "width": 1672,
+        "bytes": 89296
+      },
+      {
+        "path": "hero-2172.webp",
+        "width": 2172,
+        "bytes": 144076
+      },
+      {
+        "path": "hero-2172.avif",
+        "width": 2172,
+        "bytes": 144672
+      }
+    ]
+  },
+  "frontend": {
+    "origin": "Original AI-generated editorial photograph created for LifePilot; illustrative people, not customers.",
+    "nativeWidth": 1024,
+    "nativeHeight": 1536,
+    "variants": [
+      {
+        "path": "frontend-420.webp",
+        "width": 420,
+        "bytes": 51424
+      },
+      {
+        "path": "frontend-420.avif",
+        "width": 420,
+        "bytes": 41852
+      },
+      {
+        "path": "frontend-720.webp",
+        "width": 720,
+        "bytes": 110306
+      },
+      {
+        "path": "frontend-720.avif",
+        "width": 720,
+        "bytes": 92092
+      },
+      {
+        "path": "frontend-1024.webp",
+        "width": 1024,
+        "bytes": 177284
+      },
+      {
+        "path": "frontend-1024.avif",
+        "width": 1024,
+        "bytes": 152765
+      }
+    ]
+  },
+  "fullstack": {
+    "origin": "Original AI-generated editorial photograph created for LifePilot; illustrative people, not customers.",
+    "nativeWidth": 1086,
+    "nativeHeight": 1448,
+    "variants": [
+      {
+        "path": "fullstack-420.webp",
+        "width": 420,
+        "bytes": 31712
+      },
+      {
+        "path": "fullstack-420.avif",
+        "width": 420,
+        "bytes": 27564
+      },
+      {
+        "path": "fullstack-720.webp",
+        "width": 720,
+        "bytes": 65620
+      },
+      {
+        "path": "fullstack-720.avif",
+        "width": 720,
+        "bytes": 60684
+      },
+      {
+        "path": "fullstack-1086.webp",
+        "width": 1086,
+        "bytes": 115888
+      },
+      {
+        "path": "fullstack-1086.avif",
+        "width": 1086,
+        "bytes": 109902
+      }
+    ]
+  },
+  "data": {
+    "origin": "Original AI-generated editorial photograph created for LifePilot; illustrative people, not customers.",
+    "nativeWidth": 1024,
+    "nativeHeight": 1536,
+    "variants": [
+      {
+        "path": "data-420.webp",
+        "width": 420,
+        "bytes": 46770
+      },
+      {
+        "path": "data-420.avif",
+        "width": 420,
+        "bytes": 39524
+      },
+      {
+        "path": "data-720.webp",
+        "width": 720,
+        "bytes": 98058
+      },
+      {
+        "path": "data-720.avif",
+        "width": 720,
+        "bytes": 83601
+      },
+      {
+        "path": "data-1024.webp",
+        "width": 1024,
+        "bytes": 152690
+      },
+      {
+        "path": "data-1024.avif",
+        "width": 1024,
+        "bytes": 136502
+      }
+    ]
+  },
+  "product": {
+    "origin": "Original AI-generated editorial photograph created for LifePilot; illustrative people, not customers.",
+    "nativeWidth": 1024,
+    "nativeHeight": 1536,
+    "variants": [
+      {
+        "path": "product-420.webp",
+        "width": 420,
+        "bytes": 40880
+      },
+      {
+        "path": "product-420.avif",
+        "width": 420,
+        "bytes": 35503
+      },
+      {
+        "path": "product-720.webp",
+        "width": 720,
+        "bytes": 85986
+      },
+      {
+        "path": "product-720.avif",
+        "width": 720,
+        "bytes": 76850
+      },
+      {
+        "path": "product-1024.webp",
+        "width": 1024,
+        "bytes": 138088
+      },
+      {
+        "path": "product-1024.avif",
+        "width": 1024,
+        "bytes": 129196
+      }
+    ]
+  }
+}

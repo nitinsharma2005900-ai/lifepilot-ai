@@ -11,7 +11,7 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   // Prove that core features render and work with outside origins blocked.
   const blocked=[];await context.route('**/*',route=>{const url=new URL(route.request().url());if(url.origin===new URL(base).origin||['data:','blob:'].includes(url.protocol))return route.continue();blocked.push(url.origin);return route.abort();});
   const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}`).first().click();await readyRoute(page);};
+  const click=async (action,extra='')=>{await page.locator(`[data-action="${action}"]${extra}:visible`).first().click();await readyRoute(page);};
   const navigate=async route=>{await page.goto(base+'/#'+route);await page.locator('#page').waitFor();await readyRoute(page);};
   await page.goto(base);await page.locator('[data-action="enter"]').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),'en');
@@ -29,7 +29,8 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   const social=await context.request.get(base+'/assets/social-preview.png'),touch=await context.request.get(base+'/assets/apple-touch-icon.png'),ico=await context.request.get(base+'/favicon.ico');
   for(const response of [social,touch,ico])assert.equal(response.status(),200);
   const png=await social.body(),apple=await touch.body(),icon=await ico.body();assert.equal(png.toString('ascii',1,4),'PNG');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert.equal(apple.readUInt32BE(16),180);assert.equal(icon.readUInt16LE(2),1);assert.equal(icon.readUInt16LE(4),2);
-  assert.ok(png.length<250000);record('Social preview and favicon assets decode correctly',`1200×630 preview: ${png.length} bytes; 180px touch icon; 32/48px ICO`);
+  assert.ok(png.length<350000); // Photographic sharing preview budget; not loaded by the homepage.
+ record('Social preview and favicon assets decode correctly',`1200×630 preview: ${png.length} bytes; 180px touch icon; 32/48px ICO`);
 
   await page.evaluate(()=>document.fonts.ready);const fonts=await page.evaluate(()=>[...document.fonts].map(f=>({family:f.family,status:f.status})));
   assert.ok(fonts.some(f=>f.family==='DM Sans'&&f.status==='loaded'));assert.ok(fonts.some(f=>f.family==='Manrope'&&f.status==='loaded'));
@@ -49,7 +50,7 @@ const record=(name,detail)=>{results.push({name,detail});console.log('PASS',name
   record('All 16 foundation questions and All Topics format match independent answer keys; all-wrong session scores 0%', '8 sessions · 25 answer checks');
 
   for(const route of ['overview','simulator','universe','dna','roadmap','planner','studio','resume','portfolio','analytics','settings']){const link=page.locator(`.sidebar a[href="#${route}"]`),label=(await link.innerText()).trim();await link.click();await page.locator('.breadcrumbs b').filter({hasText:label}).waitFor();assert.ok((await page.locator('#page').innerText()).length>80);}
-  await page.locator('.brand').click();await page.locator('h1').filter({hasText:'Your future.'}).waitFor();await page.locator('.sidebar a[href="#simulator"]').click();await page.locator('#sim-focus').waitFor();for(const value of ['technical','people','balanced']){await page.selectOption('#sim-focus',value);assert.ok(Number((await page.locator('.big-number').innerText()).replace(/[^0-9]/g,''))<=100);}
+  await page.locator('.brand').click();await page.locator('h1').filter({hasText:'Your future.'}).waitFor();await page.locator('.public-header a[href="#twin"]:visible').click();await readyRoute(page);await page.locator('.sidebar a[href="#simulator"]').click();await page.locator('#sim-focus').waitFor();for(const value of ['technical','people','balanced']){await page.selectOption('#sim-focus',value);assert.ok(Number((await page.locator('.big-number').innerText()).replace(/[^0-9]/g,''))<=100);}
   await page.locator('.sidebar a[href="#universe"]').click();await page.locator('.universe-svg').waitFor();for(const [group,count] of [['Foundation',3],['Build',4],['Data',3],['People',2],['All',12]]){await click('universe-filter',`[data-group="${group}"]`);assert.equal(await page.locator('.skill-node:not(.dim)').count(),count);}
   for(const id of ['logic','html','js','react','python','sql','api','dsa','design','communication','ml','systems']){await click('skill',`[data-id="${id}"]`);assert.equal(await page.locator('.skill-node.selected').getAttribute('data-id'),id);}
   assert.deepEqual(errors,[]);record('All navigation links, simulator emphases, skill filters and 12 nodes work with third-party requests blocked');
